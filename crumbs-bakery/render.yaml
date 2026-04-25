@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: crumbs-bakery
+    env: node
+    buildCommand: npm install && npx prisma generate && npx prisma db push && npx ts-node --project tsconfig.seed.json prisma/seed.ts && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: NODE_ENV
+        value: production
